@@ -2,6 +2,8 @@
 
 Scale checks to changed behavior and available runtime. Fix observed defects before handing off; clearly report checks blocked by missing WordPress, design access, or dependencies.
 
+Use an available preview. Start a local server only when explicitly requested.
+
 ## Static and build checks
 
 - Run PHP syntax checks on changed PHP files and existing relevant lint/build commands. Validate Twig through installed tooling or actual rendering.

@@ -46,7 +46,7 @@ Compatibility here means the instructions can be read and followed across agents
 
 ## Use in Codex
 
-Open the target theme project and provide a Figma link and the pages to implement:
+For an exact Figma implementation, open the target theme project and identify the frames and pages to implement:
 
 ```text
 Use $a28-wp-theme-assistant to build the homepage and about page from
@@ -68,7 +68,7 @@ Use $a28-wp-theme-assistant to compare this local page with this Figma
 frame. Report the differences first; do not change code yet.
 ```
 
-Provide mobile frames when available. When only desktop is provided, the agent infers responsive behavior and identifies that assumption. Without Figma access, provide exports or screenshots. A written brief is also supported.
+Provide mobile frames when available. When only desktop is provided, the agent infers responsive behavior and identifies that assumption. Exact exports can supply missing assets, while screenshots and written briefs communicate design intent. Existing-theme maintenance can proceed from the project and a description of the affected template or editor behavior.
 
 ## What changes in your workflow
 

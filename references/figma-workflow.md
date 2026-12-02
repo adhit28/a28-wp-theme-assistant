@@ -12,7 +12,7 @@ If access fails, use supplied exports or screenshots and identify what cannot be
 
 Create a compact mapping in working notes: frame/section → template or part → content source → responsive/state behavior. Extract shared tokens and components before individual page markup. Keep existing tokens where they match; introduce deliberate values for actual design differences.
 
-Use Figma's original assets when accessible and authorized. Keep text live. Export vectors for suitable icons/logos and raster assets for photography; preserve intrinsic ratios and intended crop. Do not substitute stock imagery or generated graphics for a supplied asset silently. Verify fonts are available and usable; flag substitutions that affect layout.
+For an exact match, use original assets, confirmed exports, or existing assets verified against the design. Keep text live. Preserve intrinsic ratios and intended crops. If a required export or font is missing, identify the gap and ask for it when needed. Preserve existing WordPress editorial content and match fixed interface text to the design. Add sample copy as seed data only when approved.
 
 Map menus to registered WordPress menus, repeated content records to queries where appropriate, and page-specific content to structured fields. Do not make every spacing/color value an editor setting. Avoid assuming every visually repeated card needs an ACF repeater: it may represent posts or taxonomy terms.
 
