@@ -44,6 +44,10 @@ Use the [Timber workflow](references/timber.md) or [native theme workflow](refer
 
 Fetch and normalize data in PHP. Present it in Twig or template parts. Avoid repeated component queries and unnecessary abstractions. Preserve integration hooks, template hierarchy, content filters, plugin compatibility, translations and keyboard access. Escape output for its context, including ACF and Twig values. Keep persistent content types and business behavior in the project’s plugin layer where available. Avoid incidental plugin creation or relocation.
 
+For every new file, follow project instructions, tooling and nearby examples for naming and placement. Reuse folders and leave unrelated files in place.
+
+Keep temporary exports, drafts and captures in a private task folder outside the project and web root. Reuse the project’s existing external report folder and layout across skills. Otherwise save requested HTML reports under the sibling `<project>-reports/wp-theme/YYYY-MM-DD/` with unique names. Exclude review files from commits, theme packages and deployments.
+
 ## Verify and hand off
 
 Read [verification](references/verification.md) for completion checks. Exercise affected routes and template fallbacks. Scale checks to the changed surface.
