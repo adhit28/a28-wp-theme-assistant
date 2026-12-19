@@ -1,89 +1,56 @@
 # A28 WP Theme Assistant
 
-## Overview
+Build and maintain WordPress themes from Figma frames, screenshots or a written brief. For existing themes, describe the change you want. The skill follows the page from its WordPress template to the markup and checks where editors manage the content.
 
-A reusable coding-agent skill by adhit28 for turning Figma designs into custom WordPress themes, with Codex integration included. Defaults to Timber v2, Twig, and structured ACF fields for new projects; supports native PHP themes and preserves existing stacks.
+## How it chooses a template
 
-This is an instruction package for a coding agent, not a WordPress plugin, starter theme, Figma connector, or hosted service. It does not include Timber, ACF Pro, fonts, or design assets.
+| What the page uses | Where changes go |
+| --- | --- |
+| Classic WordPress | PHP templates and template parts |
+| Timber | PHP for context, Twig for layouts and components |
+| Standalone Twig | The theme’s own loader and Twig views |
+| Block theme | Existing block templates and parts |
 
-## Why Use It
+The page determines the workflow. A PHP file may hand off to Timber, and a project can include Twig for an unrelated plugin. ACF is a separate choice. The skill checks field definitions and usage before changing how a value is read or saved.
 
-Use this skill when a WordPress theme must faithfully implement supplied Figma designs while keeping content editable and respecting the project’s existing theme stack. It provides a workflow for mapping design regions to templates and content fields, preserving WordPress conventions, and verifying the rendered result against available design evidence.
+New themes default to classic PHP and WordPress core. Request Timber, ACF or both when you need them. For a migration, specify the target stack.
 
-## What It Helps With
+## Installation
 
-- Building responsive custom WordPress pages from Figma frames, exports, screenshots, or a written brief
-- Selecting between Timber/Twig with structured ACF fields and an existing native PHP theme stack
-- Modeling editor-managed content without introducing an unrestricted page builder by default
-- Comparing local rendered pages with design evidence and reporting verification limits
+Copy `a28-wp-theme-assistant/` into `$CODEX_HOME/skills/` (usually `~/.codex/skills/`). Keep `SKILL.md`, `references/` and `agents/` together. Back up local customizations before replacing an existing copy. Reload the Codex session if the skill does not appear.
 
-## Install
+Other tools that support `SKILL.md` can use the same directory. Follow the tool’s own installation and invocation conventions. Only Codex needs `agents/openai.yaml` for the display name and starter prompt.
 
-Copy the complete `a28-wp-theme-assistant` folder, including its references and `agents` directory, into your Codex personal skills directory (`$CODEX_HOME/skills`, commonly `~/.codex/skills`). Keep exactly one folder level between the skills directory and this skill's `SKILL.md`. Preserve or back up any existing customized copy before replacing it. Reload your Codex session if it does not appear.
+## Examples
 
-No other A28 skill is required. For direct Figma inspection, configure an available Figma integration or accessible browser session; design exports also work. Theme execution and verification require the project's compatible PHP/WordPress environment. New Timber projects need Composer dependency support, and ACF-based features need the appropriate ACF edition. Existing project tools are reused.
-
-## AI Model and Agent Support
-
-This package declares no model-specific requirement. Its core instructions are model-independent Markdown; the application running a model determines skill discovery, installation, and access to tools. Changing models does not by itself install the skill or provide Figma access.
-
-- **Other models in Codex:** use the same installed skill when it is available in the session. No model-specific rewrite is needed.
-- **Other coding agents:** if the agent supports `SKILL.md` packages, install the complete folder using that agent's documented skill location and invocation method. Preserve the relative `references/` paths. Do not assume Codex's installation path or `$a28-wp-theme-assistant` syntax applies elsewhere.
-- **Agents without skill discovery:** explicitly ask the agent to read `SKILL.md` and the relevant linked references from the supplied folder before performing the task.
-- **Chat-only models:** upload `SKILL.md` and the needed references, or paste their contents. They can provide guidance and code, but cannot inspect files, access Figma, or run WordPress checks unless their application supplies those capabilities.
-
-`agents/openai.yaml` supplies Codex-facing metadata and is optional outside Codex; other agents can ignore it. The workflow does not require another A28 skill or a particular model provider. It also does not grant tools, credentials, or permissions: direct design inspection needs Figma/browser access, implementation needs file-editing tools, and runtime verification needs an appropriate terminal, WordPress environment, and browser.
-
-Example without Codex-specific invocation syntax:
+Open the theme project and give the skill a page and a change to make.
 
 ```text
-Read a28-wp-theme-assistant/SKILL.md and follow its relevant linked
-references. Build these Figma pages: <frame links> in this WordPress
-theme project using Timber + ACF. Report any checks your tools cannot run.
+Use $a28-wp-theme-assistant to hide the homepage subtitle when the
+editor clears it. Keep the existing field and check the mobile layout.
 ```
-
-Compatibility here means the instructions can be read and followed across agents. It is not a claim of tested integration with every application or identical results across models; output quality depends on the model, available tools, and supplied project/design context.
-
-## Use in Codex
-
-For an exact Figma implementation, open the target theme project and identify the frames and pages to implement:
 
 ```text
-Use $a28-wp-theme-assistant to build the homepage and about page from
-these Figma frames: <frame links>. Use Timber + ACF and make the hero
-copy, image, and call to action editable. The local site is <local URL>.
+Use $a28-wp-theme-assistant to build a new native PHP theme from
+these Figma frames. Use ACF for the optional hero image and link.
 ```
-
-For classic PHP:
 
 ```text
-Use $a28-wp-theme-assistant to implement this Figma page in our existing
-native PHP theme. Keep the current tooling and do not add Timber or ACF.
+Use $a28-wp-theme-assistant to build a new Timber theme with Twig
+and ACF. Share the hero between the homepage and the about page.
 ```
-
-For a focused comparison:
 
 ```text
-Use $a28-wp-theme-assistant to compare this local page with this Figma
-frame. Report the differences first; do not change code yet.
+Use $a28-wp-theme-assistant to compare the homepage with these
+desktop and mobile frames. Report differences without editing files.
 ```
 
-Provide mobile frames when available. When only desktop is provided, the agent infers responsive behavior and identifies that assumption. Exact exports can supply missing assets, while screenshots and written briefs communicate design intent. Existing-theme maintenance can proceed from the project and a description of the affected template or editor behavior.
+## Verification
 
-## What changes in your workflow
+Direct Figma inspection requires access to the relevant frames. Exports also work. Supply mobile designs when available so the layout can be checked against them.
 
-1. Inspect the design and repository to understand the intended appearance and existing architecture.
-2. Map Figma sections to templates, reusable components, native WordPress content, and ACF fields.
-3. Implement shared components and page templates with responsive behavior and editor controls.
-4. Compare actual rendered pages against the design and check relevant WordPress behavior.
-5. Hand off implemented pages, editor instructions, verified checks, and any remaining limitations.
-
-The skill defaults to structured page fields, not an unrestricted page builder. Flexible Content and blocks remain options when the task calls for them. It does not authorize publication or deployment by itself.
-
-## Validation and limitations
-
-Package validation checks skill metadata and structure. Editorial review covers workflow routing and portability; these are not proof of a successful generated theme. Each theme still needs its own runtime, editor, and visual checks. Missing tools, assets, and plugins must be reported rather than treated as passed tests.
+The skill can trace code without a running site. Rendering and editor checks require a compatible WordPress environment with the theme’s dependencies. New Timber projects need Composer support. ACF features depend on the installed edition. The skill reports which checks ran and which still need a working preview or editor access.
 
 ## License
 
-MIT; see [LICENSE](LICENSE). This license covers the skill package. Third-party software and supplied design assets retain their own terms. This is an independent community skill, not an official WordPress, Timber, ACF, Figma, or OpenAI product.
+[MIT](LICENSE). This license covers the skill package. Third-party software and supplied design assets retain their own terms. This is an independent community skill, not an official WordPress, Timber, ACF, Figma, or OpenAI product.
